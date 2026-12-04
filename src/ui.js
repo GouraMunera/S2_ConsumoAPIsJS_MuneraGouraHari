@@ -52,7 +52,7 @@
     const resumen = app.utils.resumir(todos);
     id("resumen").textContent =
       visibles.length +
-      " usuarios mostrados de " +
+      (visibles.length === 1 ? " usuario mostrado de " : " usuarios mostrados de ") +
       resumen.total +
       "; " +
       resumen.ciudades.length +
