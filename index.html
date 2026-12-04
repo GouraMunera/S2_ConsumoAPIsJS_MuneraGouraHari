@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Directorio de usuarios</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script defer src="src/utils.js"></script>
+    <script defer src="src/api.js"></script>
+    <script defer src="src/ui.js"></script>
+    <script defer src="src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Directorio de usuarios</h1>
+        <p>Goura Hari Munera Hernández — Universidad Fidélitas</p>
+        <p>Consulta y búsqueda de usuarios de prueba desde JSONPlaceholder.</p>
+      </header>
+      <section aria-labelledby="consulta">
+        <h2 id="consulta">Consultar datos</h2>
+        <button id="cargar" type="button">Cargar usuarios</button>
+        <p id="mensaje" role="status" aria-live="polite" aria-atomic="true">
+          Presioná Cargar usuarios para consultar la API.
+        </p>
+      </section>
+      <section aria-labelledby="resultados">
+        <h2 id="resultados">Resultados</h2>
+        <div class="filtros">
+          <div>
+            <label for="buscar">Nombre, correo o empresa</label
+            ><input
+              id="buscar"
+              type="search"
+              placeholder="Escribí para buscar"
+              disabled
+            />
+          </div>
+          <div>
+            <label for="ciudad">Ciudad</label
+            ><select id="ciudad" disabled>
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div>
+            <label for="orden">Orden por nombre</label
+            ><select id="orden" disabled>
+              <option value="asc">A a Z</option>
+              <option value="desc">Z a A</option>
+            </select>
+          </div>
+        </div>
+        <p id="resumen">0 usuarios mostrados de 0; 0 ciudades.</p>
+        <div class="tabla">
+          <table id="tabla" aria-busy="false">
+            <caption>
+              Usuarios de prueba recibidos de la API
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Ciudad</th>
+                <th scope="col">Empresa</th>
+              </tr>
+            </thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <p id="vacio">Todavía no se han cargado datos.</p>
+      </section>
+      <footer>
+        <a
+          href="https://jsonplaceholder.typicode.com/"
+          target="_blank"
+          rel="noopener"
+          >Fuente: JSONPlaceholder</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
