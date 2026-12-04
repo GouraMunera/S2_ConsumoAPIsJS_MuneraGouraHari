@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-04",
-  "url": "https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/",
+  "url": "https://goura-s2-directorio-usuarios.namastecocoil.chatgpt.site/",
   "consulta": "GET https://jsonplaceholder.typicode.com/users desde Chrome",
-  "resultado": "10 usuarios reales de la API, 10 ciudades; búsqueda Leanne y filtro Gwenborough devolvieron una fila. Los usuarios son datos ficticios del servicio."
+  "resultado": "10 registros obtenidos de la API, 10 ciudades; búsqueda Leanne devolvió una fila. Los usuarios son datos ficticios del servicio."
 }

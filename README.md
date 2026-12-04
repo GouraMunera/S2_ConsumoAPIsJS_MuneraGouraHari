@@ -8,7 +8,7 @@ Consulta usuarios de prueba de una API externa real y permite buscar por nombre,
 
 API: https://jsonplaceholder.typicode.com/users  
 Documentación: https://jsonplaceholder.typicode.com/  
-Aplicación publicada: https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/
+Aplicación publicada: https://goura-s2-directorio-usuarios.namastecocoil.chatgpt.site/
 
 ## Ejecutar
 Extraer todo el ZIP y abrir index.html. Requiere internet para consultar la API. También se puede usar Live Server. No necesita instalar paquetes para usarla. Para las pruebas, con Node.js instalado: `npm ci` y `npm test`.
