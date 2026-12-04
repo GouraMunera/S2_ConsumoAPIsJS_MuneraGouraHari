@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test tests/*.test.cjs
+
+✔ Transforma sin mutar y permite filtrar/ordenar/resumir (90.349695ms)
+✔ HTTP 500, JSON inválido, estructura incorrecta y usuario incompleto se rechazan (19.849395ms)
+✔ Una respuesta vacía es válida y no inventa datos (13.66084ms)
+✔ Red y timeout producen mensajes legibles (27.021857ms)
+✔ La interfaz carga, busca y conserva datos si falla la recarga (49.241526ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 658.343901
