@@ -1,0 +1,64 @@
+(function (app) {
+  "use strict";
+  const id = (nombre) => document.getElementById(nombre);
+  const el = {
+    cargar: id("cargar"),
+    buscar: id("buscar"),
+    ciudad: id("ciudad"),
+    orden: id("orden"),
+    filas: id("filas"),
+    tabla: id("tabla"),
+  };
+  function mensaje(texto, tipo = "info") {
+    id("mensaje").textContent = texto;
+    id("mensaje").dataset.tipo = tipo;
+  }
+  function cargando(valor) {
+    el.cargar.disabled = valor;
+    el.cargar.textContent = valor ? "Cargando…" : "Cargar usuarios";
+    el.tabla.setAttribute("aria-busy", String(valor));
+  }
+  function opciones(datos) {
+    const seleccion = el.ciudad.value;
+    el.ciudad.replaceChildren(new Option("Todas", ""));
+    app.utils
+      .ciudades(datos)
+      .forEach((nombre) => el.ciudad.append(new Option(nombre, nombre)));
+    if (app.utils.ciudades(datos).includes(seleccion))
+      el.ciudad.value = seleccion;
+    [el.buscar, el.ciudad, el.orden].forEach(
+      (control) => (control.disabled = false),
+    );
+  }
+  function fila(usuario) {
+    const tr = document.createElement("tr");
+    [usuario.nombre, usuario.correo, usuario.ciudad, usuario.empresa].forEach(
+      (valor) => {
+        const td = document.createElement("td");
+        td.textContent = valor;
+        tr.append(td);
+      },
+    );
+    return tr;
+  }
+  function renderizar(visibles, todos, cargado) {
+    const fragmento = document.createDocumentFragment();
+    visibles.map(fila).forEach((tr) => fragmento.append(tr));
+    el.filas.replaceChildren(fragmento);
+    const resumen = app.utils.resumir(todos);
+    id("resumen").textContent =
+      visibles.length +
+      " usuarios mostrados de " +
+      resumen.total +
+      "; " +
+      resumen.ciudades.length +
+      " ciudades.";
+    id("vacio").hidden = visibles.length > 0;
+    id("vacio").textContent = !cargado
+      ? "Todavía no se han cargado datos."
+      : todos.length
+        ? "No hay coincidencias con los filtros."
+        : "La API devolvió una lista vacía.";
+  }
+  app.ui = { el, mensaje, cargando, opciones, renderizar };
+})((globalThis.Directorio = globalThis.Directorio || {}));
