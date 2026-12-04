@@ -9,6 +9,7 @@
     filas: id("filas"),
     tabla: id("tabla"),
   };
+  const filasPorId = new Map();
   function mensaje(texto, tipo = "info") {
     id("mensaje").textContent = texto;
     id("mensaje").dataset.tipo = tipo;
@@ -20,11 +21,11 @@
   }
   function opciones(datos) {
     const seleccion = el.ciudad.value;
+    filasPorId.clear();
     el.ciudad.replaceChildren(new Option("Todas", ""));
-    app.utils
-      .ciudades(datos)
-      .forEach((nombre) => el.ciudad.append(new Option(nombre, nombre)));
-    if (app.utils.ciudades(datos).includes(seleccion))
+    const ciudades = app.utils.ciudades(datos);
+    ciudades.forEach((nombre) => el.ciudad.append(new Option(nombre, nombre)));
+    if (ciudades.includes(seleccion))
       el.ciudad.value = seleccion;
     [el.buscar, el.ciudad, el.orden].forEach(
       (control) => (control.disabled = false),
@@ -43,7 +44,10 @@
   }
   function renderizar(visibles, todos, cargado) {
     const fragmento = document.createDocumentFragment();
-    visibles.map(fila).forEach((tr) => fragmento.append(tr));
+    visibles.forEach((usuario) => {
+      if (!filasPorId.has(usuario.id)) filasPorId.set(usuario.id, fila(usuario));
+      fragmento.append(filasPorId.get(usuario.id));
+    });
     el.filas.replaceChildren(fragmento);
     const resumen = app.utils.resumir(todos);
     id("resumen").textContent =

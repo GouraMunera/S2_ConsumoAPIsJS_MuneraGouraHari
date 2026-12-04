@@ -1,0 +1,12 @@
+{
+  "escenario": "Después de mostrar 200 usuarios, filtrar a los primeros 100",
+  "metodo": "Conteo instrumentado de document.createElement(tr) en jsdom; no mide tiempo ni pintura",
+  "antes": {
+    "filasVisibles": 100,
+    "filasTrNuevas": 100
+  },
+  "despues": {
+    "filasVisibles": 100,
+    "filasTrNuevas": 0
+  }
+}

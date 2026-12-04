@@ -46,16 +46,9 @@
     [...new Set(datos.map(({ ciudad }) => ciudad))].sort((a, b) =>
       a.localeCompare(b, "es"),
     );
-  const resumir = (datos) =>
-    datos.reduce(
-      (res, usuario) => ({
-        ...res,
-        total: res.total + 1,
-        ciudades: res.ciudades.includes(usuario.ciudad)
-          ? res.ciudades
-          : [...res.ciudades, usuario.ciudad],
-      }),
-      { total: 0, ciudades: [] },
-    );
+  const resumir = (datos) => ({
+    total: datos.length,
+    ciudades: [...new Set(datos.map(({ ciudad }) => ciudad))],
+  });
   app.utils = { transformar, filtrar, ciudades, resumir };
 })((globalThis.Directorio = globalThis.Directorio || {}));
